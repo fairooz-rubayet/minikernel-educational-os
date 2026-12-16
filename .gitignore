@@ -1,0 +1,7 @@
+build/
+*.o
+*.elf
+*.iso
+boot.log
+__pycache__/
+.pytest_cache/
