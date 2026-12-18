@@ -1,6 +1,6 @@
 # MiniKernel
 
-[![CI](https://github.com/jayemabu-spec/minikernel-educational-os/actions/workflows/ci.yml/badge.svg)](https://github.com/jayemabu-spec/minikernel-educational-os/actions/workflows/ci.yml)
+[![CI](https://github.com/fairooz-rubayet/minikernel-educational-os/actions/workflows/ci.yml/badge.svg)](https://github.com/fairooz-rubayet/minikernel-educational-os/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **MiniKernel: a minimal educational x86 operating-system kernel.** A
