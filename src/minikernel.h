@@ -34,18 +34,18 @@ unsigned int strlen(const char* s);
 int strcmp(const char* a, const char* b);
 int strncmp(const char* a, const char* b, unsigned int n);
 
-/* vga.c — 80x25 text terminal */
+/* vga.c, 80x25 text terminal */
 void vga_clear(void);
 void vga_putc(char c);
 void vga_puts(const char* s);
 void vga_set_color(u8 attr);
 
-/* serial.c — COM1 debug output (used by the headless boot test) */
+/* serial.c, COM1 debug output (used by the headless boot test) */
 void serial_init(void);
 void serial_putc(char c);
 void serial_puts(const char* s);
 
-/* idt.c — interrupt descriptor table + PIC remapping */
+/* idt.c, interrupt descriptor table + PIC remapping */
 typedef struct {
     u32 edi, esi, ebp, esp_dummy, ebx, edx, ecx, eax;
     u32 int_no, err_code;
@@ -54,15 +54,15 @@ void idt_init(void);
 void irq_handler(registers_t* regs);
 void isr_handler(registers_t* regs);
 
-/* timer.c — PIT at 100 Hz */
+/* timer.c, PIT at 100 Hz */
 void timer_init(void);
 unsigned int timer_ticks(void);
 
-/* keyboard.c — PS/2 IRQ1 scancode -> ring buffer of ASCII chars */
+/* keyboard.c, PS/2 IRQ1 scancode -> ring buffer of ASCII chars */
 void keyboard_init(void);
 int keyboard_getchar(void); /* -1 when empty, else ASCII (or 8/10) */
 
-/* memory.c — bump allocator demo */
+/* memory.c, bump allocator demo */
 void kmalloc_init(u32 arena_bytes);
 void* kmalloc(unsigned int size);
 void memory_stats(unsigned int* used, unsigned int* total);

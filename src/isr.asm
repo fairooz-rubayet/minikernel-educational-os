@@ -105,7 +105,7 @@ irq_common_stub:
     sti
     iret
 
-; void idt_flush(u32 addr) — load the IDT via lidt.
+; void idt_flush(u32 addr), load the IDT via lidt.
 global idt_flush
 idt_flush:
     mov eax, [esp + 4]

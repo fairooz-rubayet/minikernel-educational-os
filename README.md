@@ -10,7 +10,7 @@ IRQ0, an IDT with exception/IRQ stubs, a bump-allocator memory demo, and a
 small command interpreter with a cooperative scheduler demonstration.
 
 > **Verification status (honest):** the kernel is built and **boot-tested in
-> CI** — every push builds it with a real toolchain on Ubuntu and boots it
+> CI**, every push builds it with a real toolchain on Ubuntu and boots it
 > headless in QEMU, grepping the serial console for `MiniKernel: boot OK`
 > (see the `kernel` job in `.github/workflows/ci.yml` and the run history).
 > It was **not** boot-tested on the original Windows development machine
@@ -77,7 +77,7 @@ flowchart TB
 Boot flow: GRUB/QEMU Multiboot loads the ELF at 1 MiB in protected mode →
 `_start` installs a 16 KiB stack → `kernel_main` announces itself on COM1
 and VGA, initialises the allocator, builds the IDT (32 exception gates,
-16 IRQ gates, PIC remapped to vectors 32–47, only IRQ0/IRQ1 unmasked),
+16 IRQ gates, PIC remapped to vectors 32-47, only IRQ0/IRQ1 unmasked),
 starts the PIT and keyboard, enables interrupts, and enters the shell.
 
 ## Project layout
@@ -114,7 +114,7 @@ CI (`.github/workflows/ci.yml`) runs both: the `kernel` job installs the
 toolchain, builds, and boot-tests on every push; the `static-tests` job
 runs the checks above. Local pre-CI verification during development was
 limited to C syntax checks (`gcc -m32 -fsyntax-only`, clean) because the
-development host had no NASM/QEMU/WSL toolchain — the authoritative
+development host had no NASM/QEMU/WSL toolchain, the authoritative
 build+boot evidence is the CI run history linked from the badge.
 
 ## Limitations and future work

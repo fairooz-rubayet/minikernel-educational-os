@@ -2,7 +2,7 @@
 
 /* Bump allocator over a static arena: allocations only move forward,
  * nothing is ever freed.  Deliberately the simplest correct memory
- * demonstration (no paging is enabled yet — see README limitations). */
+ * demonstration (no paging is enabled yet, see README limitations). */
 #define ARENA_MAX (64u * 1024u)
 
 static unsigned char arena[ARENA_MAX] __attribute__((aligned(16)));
